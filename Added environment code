@@ -1,0 +1,30 @@
+# env.py
+A reinforcement learning OpenEnv environment simulating a student study planner using step(), reset(), and reward-based learning.
+class StudyEnv:
+    def __init__(self, level="easy"):
+        self.level = level
+        self.state = 0
+
+        if level == "easy":
+            self.target = 3
+        elif level == "medium":
+            self.target = 5
+        else:
+            self.target = 8
+
+    def reset(self):
+        self.state = 0
+        return self.state
+
+    def step(self, action):
+        if action == "study":
+            reward = 1
+            self.state += 1
+        else:
+            reward = 0
+
+        done = self.state >= self.target
+        return self.state, reward, done
+
+    def get_state(self):
+        return self.state
